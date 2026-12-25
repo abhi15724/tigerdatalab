@@ -10,7 +10,7 @@ def test_package_version_is_consistent():
     import tigerdatalab
     from tigerdatalab.config import __version__
 
-    assert tigerdatalab.__version__ == __version__ == "4.1.1"
+    assert tigerdatalab.__version__ == __version__ == "4.1.2"
 
 
 def test_diagnostics_reports_sqlite_capability():
@@ -37,7 +37,7 @@ import tigerdatalab
 import tigerdatalab.ai
 from tigerdatalab import diagnose_runtime
 assert callable(diagnose_runtime)
-assert tigerdatalab.__version__ == "4.1.1"
+assert tigerdatalab.__version__ == "4.1.2"
 """
     env = os.environ.copy()
     result = subprocess.run(
