@@ -7,7 +7,8 @@ tuple of (pandas.DataFrame, dict) where the dict carries loader metadata
 from __future__ import annotations
 
 import json
-import refrom pathlib import Path
+import re
+from pathlib import Path
 
 import pandas as pd
 
