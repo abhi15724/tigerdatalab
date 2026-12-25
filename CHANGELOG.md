@@ -1,5 +1,14 @@
 # Changelog
 
+## 4.1.2
+- Made the package root and AI namespace lazy to improve import reliability in restricted Python runtimes.
+- Deferred SQLite loading until SQLite-backed operations are requested and added actionable runtime errors when SQLite support is unavailable.
+- Added runtime capability diagnostics through `diagnose_runtime()` and `get_capabilities()`.
+- Added regression coverage for imports without SQLite and CI validation across supported Python versions.
+- Fixed package runtime version metadata consistency.
+- Temporarily allowlisted the currently unfixed Pillow advisory CVE-2026-137940 in the dependency audit; remove the exception once a patched upstream release is available.
+
+
 ## 4.1.1
 - Fixed FastAPI deployment request handling that could incorrectly return HTTP 422 for `/v1/ask` and protected endpoints.
 - Fixed authentication handling so missing or invalid API keys return the intended HTTP 401 response instead of validation errors.

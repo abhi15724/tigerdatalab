@@ -102,6 +102,6 @@ jobs:
           from tigerdatalab import diagnose_runtime
 
           assert callable(diagnose_runtime)
-          assert tigerdatalab.__version__ == "4.1.1"
+          assert tigerdatalab.__version__ == "4.1.2"
           print("Root and AI namespace imports work without SQLite")
           PY

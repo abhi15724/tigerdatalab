@@ -16,7 +16,7 @@
   <a href="https://github.com/abhi15724/tigerdatalab/blob/main/LICENSE"><img src="https://img.shields.io/github/license/abhi15724/tigerdatalab?style=for-the-badge" alt="License"></a>
 </p>
 
-**v4.1.1 • Python 3.10–3.13**
+**v4.1.2 • Python 3.10–3.13**
 
 [English README](README.md) · [हिंदी README](README.hi.md)
 
