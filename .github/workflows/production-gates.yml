@@ -61,7 +61,11 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -e ".[dev,deployment,pdf,large,postgres]" pip-audit
       - name: Audit installed Python dependencies
-        run: pip-audit
+        # Temporary, single-advisory exception: Pillow 13.0.0 is the latest
+        # published release but is flagged for CVE-2026-137940. The advisory
+        # has no released fixed version yet. Remove this ignore as soon as a
+        # patched Pillow release is available; all other findings remain fatal.
+        run: pip-audit --ignore-vuln CVE-2026-137940
 
   failure-injection:
     name: Failure injection and deployment security

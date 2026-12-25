@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import json
 import re
-import sqlite3
 from pathlib import Path
 
 import pandas as pd
@@ -55,6 +54,14 @@ def _load_sql_file(path: Path) -> tuple[pd.DataFrame, dict]:
         return last_df, {"format": "sql", "engine": engine_used, "path": str(path)}
     except ImportError:
         engine_used = "sqlite3"
+        try:
+            import sqlite3
+        except (ImportError, OSError) as exc:
+            raise ImportError(
+                "Loading .sql files requires DuckDB or a Python runtime with SQLite support. "
+                "Install DuckDB with 'pip install tigerdatalab[large]' or use a Python "
+                "distribution that includes the sqlite3 standard-library module."
+            ) from exc
         con = sqlite3.connect(":memory:")
         cur = con.cursor()
         last_df = None
@@ -70,7 +77,19 @@ def _load_sql_file(path: Path) -> tuple[pd.DataFrame, dict]:
 
 
 def _load_sqlite_db(path: Path) -> tuple[pd.DataFrame, dict]:
-    """Load the largest table from a SQLite/.db file."""
+    """Load the largest table from a SQLite/.db file.
+
+    SQLite is a standard-library extension, but some embedded Python runtimes
+    are built without it. Import it only when a SQLite file is requested.
+    """
+    try:
+        import sqlite3
+    except (ImportError, OSError) as exc:
+        raise ImportError(
+            "This Python runtime does not provide SQLite support, so .db/.sqlite "
+            "files cannot be loaded here. Use a Python distribution built with "
+            "SQLite support, or export the data to CSV or Parquet."
+        ) from exc
     con = sqlite3.connect(str(path))
     tables = pd.read_sql_query(
         "SELECT name FROM sqlite_master WHERE type='table'", con

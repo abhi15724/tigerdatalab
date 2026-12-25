@@ -69,3 +69,39 @@ jobs:
           /tmp/tigerdatalab-wheel-test/bin/python -m pip install --upgrade pip
           /tmp/tigerdatalab-wheel-test/bin/python -m pip install dist/*.whl
           /tmp/tigerdatalab-wheel-test/bin/python -c "import tigerdatalab; print('TigerDataLab import OK')"
+
+  restricted-runtime-import:
+    name: Restricted runtime import compatibility
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install base package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+      - name: Verify package and AI namespace import without SQLite
+        run: |
+          python - <<'PY'
+          import builtins
+
+          original_import = builtins.__import__
+
+          def deny_sqlite(name, globals=None, locals=None, fromlist=(), level=0):
+              if name == "sqlite3" or name.startswith("sqlite3."):
+                  raise ModuleNotFoundError("simulated missing sqlite3", name="sqlite3")
+              return original_import(name, globals, locals, fromlist, level)
+
+          builtins.__import__ = deny_sqlite
+
+          import tigerdatalab
+          import tigerdatalab.ai
+          from tigerdatalab import diagnose_runtime
+
+          assert callable(diagnose_runtime)
+          assert tigerdatalab.__version__ == "4.1.1"
+          print("Root and AI namespace imports work without SQLite")
+          PY
