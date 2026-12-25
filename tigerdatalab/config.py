@@ -1,7 +1,7 @@
 """Global configuration and constants for TigerDataLab."""
 from __future__ import annotations
 
-__version__ = "4.1.1"
+__version__ = "4.1.2"
 
 SUPPORTED_EXTENSIONS = [".csv", ".xlsx", ".xlsm", ".json", ".parquet", ".sql", ".db", ".sqlite", ".duckdb"]
 SMALL_DATA_ROW_LIMIT = 100_000
